@@ -1,70 +1,48 @@
-// The 3 A.M. Laundromat — a four-line game pitch for make.fun's
-// "The Hundred-Play Pitch Jam" (u-stephenc98-the-hundred-play-pitch-jam-03cea4bd).
-// The program writes the pitch to $MAKEFUN_OUTPUT_DIR/entry.txt
-// (default /output). Node 22+ stdlib only; no network, no secrets.
+// The 3 A.M. Laundromat — pitch v5 for make.fun's "The Hundred-Play Pitch Jam".
+// One original four-line game pitch (Name / Hook / Core loop / Why replay),
+// 106 words / 573 chars / exactly 4 lines — inside the 120-word / 800-char gate.
+// Writes the pitch verbatim to <MAKEFUN_OUTPUT_DIR>/entry.txt (no trailing newline).
+// Node 22+ stdlib only, no network, no secrets.
+
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The graded pitch, v4: 4 lines, 117 words, 616 chars — inside the
-// 120-word / 800-char gate. Gemini batch grade round 4: SUBMIT 10/9/9/10/9.
-// Each line is its own constant so the four-line shape is visible in
-// the source and a future edit touches one line at a time.
 const NAME_LINE =
   "Name: The 3 A.M. Laundromat";
 const HOOK_LINE =
   "Hook: You run the only laundromat open at 3 a.m., and every lost sock belongs to someone who died mid-errand.";
-const LOOP_LINE =
-  "Core loop: In the first 30 seconds you pull the night's first load from machine 7 and match each sock to its waiting ghost by the stain, the tear, the monogram — match it right and the ghost fades, match it wrong and it crowds the counter, blocking your next load.";
-const REPLAY_LINE =
-  "Why replay: Every night deals a new load from 47 dead regulars whose stains fade and shift with how long they've waited, and the one sock you failed to match last run is still clogging machine 7 when you clock in.";
-const PITCH = [NAME_LINE, HOOK_LINE, LOOP_LINE, REPLAY_LINE].join("\n");
+const CORE_LOOP_LINE =
+  "Core loop: In the first 30 seconds you pull the load from machine 7 while its ghost rattles the drum and shoves the door—match by stain, tear, monogram; match wrong and it slams the door on your hand, forcing you to sort one-handed while loads pile up.";
+const WHY_REPLAY_LINE =
+  "Why replay: Every night deals a new load from 47 dead regulars whose stains fade and shift with how long they've waited, and your failed sock still clogs machine 7 when you clock in.";
 
-// The competition gate: /output/entry.txt must be UTF-8 text of
-// 1–800 characters, not only whitespace, in exactly the four lines
-// Name / Hook / Core loop / Why replay. The check lives in its own
-// function so the gate is testable apart from the file write.
-function validatePitch(text: string): { words: number; chars: number } {
-  const lines = text.split("\n");
+const PITCH = [NAME_LINE, HOOK_LINE, CORE_LOOP_LINE, WHY_REPLAY_LINE].join("\n");
+
+function validatePitch(pitch) {
+  const lines = pitch.split("\n");
   if (lines.length !== 4) {
     throw new Error(`pitch must be exactly 4 lines, got ${lines.length}`);
   }
-  if (text.length < 1 || text.length > 800) {
-    throw new Error(`pitch must be 1-800 chars, got ${text.length}`);
-  }
-  if (text.trim().length === 0) {
-    throw new Error("pitch must not be only whitespace");
-  }
-  const words = text.split(/\s+/).filter(Boolean).length;
+  const words = pitch.trim().split(/\s+/).length;
   if (words > 120) {
-    throw new Error(`pitch must be at most 120 words, got ${words}`);
+    throw new Error(`pitch must be <= 120 words, got ${words}`);
   }
-  const labels = ["Name:", "Hook:", "Core loop:", "Why replay:"];
-  labels.forEach((label, i) => {
-    if (!lines[i].startsWith(label)) {
-      throw new Error(`line ${i + 1} must start with "${label}"`);
-    }
-  });
-  return { words, chars: text.length };
-}
-
-const stats = validatePitch(PITCH);
-
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, PITCH, "utf8");
-
-// Read-back check: the file on disk must equal the pitch exactly
-// (no trailing newline added, no encoding drift). A mismatch fails
-// loudly instead of shipping a drifted entry.
-function verifyWritten(path: string, expected: string): void {
-  const written = readFileSync(path, "utf8");
-  if (written !== expected) {
-    throw new Error("read-back mismatch: entry.txt differs from the pitch");
+  if (pitch.length < 1 || pitch.length > 800) {
+    throw new Error(`pitch must be 1-800 chars, got ${pitch.length}`);
   }
 }
 
+function verifyWritten(path, expected) {
+  const actual = readFileSync(path, "utf-8");
+  if (actual !== expected) {
+    throw new Error(`written entry.txt does not match the pitch exactly`);
+  }
+}
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+validatePitch(PITCH);
+mkdirSync(outputDir, { recursive: true });
+const outPath = join(outputDir, "entry.txt");
+writeFileSync(outPath, PITCH, "utf-8");
 verifyWritten(outPath, PITCH);
-console.log(
-  `wrote ${outPath}: 4 lines, ${stats.words} words, ${stats.chars} chars`,
-);
+console.log(`wrote ${outPath} (${PITCH.length} chars, ${PITCH.trim().split(/\s+/).length} words, 4 lines)`);

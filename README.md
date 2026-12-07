@@ -11,11 +11,11 @@ One original four-line game pitch for make.fun's "The Hundred-Play Pitch Jam": a
 ```
 Name: The 3 A.M. Laundromat
 Hook: You run the only laundromat open at 3 a.m., and every lost sock belongs to someone who died mid-errand.
-Core loop: In the first 30 seconds you pull the night's first load from machine 7 and match each sock to its waiting ghost by the stain, the tear, the monogram — match it right and the ghost fades, match it wrong and it crowds the counter, blocking your next load.
-Why replay: Every night deals a new load from 47 dead regulars whose stains fade and shift with how long they've waited, and the one sock you failed to match last run is still clogging machine 7 when you clock in.
+Core loop: In the first 30 seconds you pull the load from machine 7 while its ghost rattles the drum and shoves the door—match by stain, tear, monogram; match wrong and it slams the door on your hand, forcing you to sort one-handed while loads pile up.
+Why replay: Every night deals a new load from 47 dead regulars whose stains fade and shift with how long they've waited, and your failed sock still clogs machine 7 when you clock in.
 ```
 
-117 words / 616 chars / exactly 4 lines — inside the 120-word / 800-char gate. Replayability is the carry-over: the sock you failed to match last run is still clogging machine 7 when you clock in, and the 47 dead regulars' stains fade and shift with how long they've waited. The pitch was graded SUBMIT (Gemini batch grade, round 4: 10/9/9/10/9) on replayability first, then originality, clarity and buildability.
+106 words / 573 chars / exactly 4 lines — inside the 120-word / 800-char gate. Replayability is the carry-over: the sock you failed to match last run is still clogging machine 7 when you clock in, and the 47 dead regulars' stains fade and shift with how long they've waited. The pitch was graded SUBMIT (Gemini batch grade, v5 round: 10/10/10/10/9) on replayability first, then originality, clarity and buildability. v5 replaces the submitted v4 (live #72/2,376 after round 2, judge 641,199): the ghost now acts in the first 30 seconds — rattling the drum and shoving the door — and a wrong match slams the door on your hand, forcing one-handed sorting while loads pile up.
 
 ## Run it
 
